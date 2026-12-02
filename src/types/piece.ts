@@ -12,8 +12,10 @@ export type PieceLocation = {
 export type Piece = {
   id: string;
   title: string;
+  description: string;
   durationMinutes: number;
   type: 'map' | 'text' | 'canvas';
+  content: string;
   location: PieceLocation | null;
   position: Point;
 };

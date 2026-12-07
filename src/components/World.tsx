@@ -1,3 +1,5 @@
+import { useMatch } from 'react-router';
+
 import { usePieceStore } from '@/stores/piece';
 import type { Camera } from '@/types/camera';
 import type { Piece } from '@/types/piece';
@@ -13,6 +15,8 @@ type WorldProps = {
 export default function World({ camera }: WorldProps) {
   const pieces = usePieceStore(state => state.pieces);
   const { panX, panY, zoom } = camera;
+  const openedPieceId = useMatch('/plans/:planId/canvas/pieces/:pieceId')
+    ?.params.pieceId;
 
   return (
     <div
@@ -22,7 +26,12 @@ export default function World({ camera }: WorldProps) {
       }}
     >
       {pieces.map((piece: Piece) => (
-        <PieceItem key={piece.id} piece={piece} zoom={zoom} />
+        <PieceItem
+          key={piece.id}
+          piece={piece}
+          zoom={zoom}
+          isOpened={piece.id === openedPieceId}
+        />
       ))}
     </div>
   );

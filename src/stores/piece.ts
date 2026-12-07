@@ -17,7 +17,8 @@ function createPiece(options: CreatePieceOptions = {}): Piece {
   const defaults: Omit<Piece, 'id'> = {
     title: '',
     durationMinutes: 30,
-    type: 'text',
+    description: '',
+    content: { type: 'text', text: '' },
     location: null,
     position: { x: 0, y: 0 },
   };

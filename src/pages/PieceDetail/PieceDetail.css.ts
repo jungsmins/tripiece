@@ -61,6 +61,7 @@ export const previewCard = style({
 });
 
 export const previewScale = style({
+  width: 'max-content',
   transform: `scale(${PREVIEW_SCALE})`,
   transformOrigin: 'top left',
 });

@@ -267,6 +267,10 @@ export const segment = style({
       fontWeight: 700,
       boxShadow: '0 1px 3px rgba(0, 0, 0, 0.12)',
     },
+    '&:has(input:focus-visible)': {
+      outline: '2px solid #2563eb',
+      outlineOffset: '-2px',
+    },
   },
 });
 

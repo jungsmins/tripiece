@@ -12,9 +12,10 @@ import * as styles from './PieceItem.css';
 type PieceItemProps = {
   piece: Piece;
   zoom: number;
+  isOpened: boolean;
 };
 
-export default function PieceItem({ piece, zoom }: PieceItemProps) {
+export default function PieceItem({ piece, zoom, isOpened }: PieceItemProps) {
   const [isDragging, setIsDragging] = useState(false);
   const lastPointerRef = useRef<Point | null>(null);
   const startPointerRef = useRef<Point | null>(null);
@@ -58,7 +59,7 @@ export default function PieceItem({ piece, zoom }: PieceItemProps) {
 
   function handlePointerUp() {
     if (!isDragging) {
-      navigate(`/${piece.id}`);
+      navigate(`pieces/${piece.id}`);
     }
 
     setIsDragging(false);
@@ -80,7 +81,11 @@ export default function PieceItem({ piece, zoom }: PieceItemProps) {
         transform: `translate(${piece.position.x}px, ${piece.position.y}px)`,
       }}
     >
-      <PieceCard piece={piece} isDragging={isDragging} />
+      {isOpened ? (
+        <div className={styles.placeholder} />
+      ) : (
+        <PieceCard piece={piece} isDragging={isDragging} />
+      )}
     </div>
   );
 }

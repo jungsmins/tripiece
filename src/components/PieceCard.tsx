@@ -27,7 +27,8 @@ function formatDuration(minutes: number) {
 }
 
 export default function PieceCard({ piece, isDragging }: PieceCardProps) {
-  const { type, title, durationMinutes, location } = piece;
+  const { content, title, durationMinutes, location } = piece;
+  const { type } = content;
   const draggingClass = isDragging
     ? `${styles.cardDragging} ${styles.cardDraggingVariants[type]}`
     : '';

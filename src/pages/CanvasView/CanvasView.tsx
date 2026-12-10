@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { Outlet } from 'react-router';
 
+import Button from '@/components/ui/Button';
 import Viewport from '@/components/Viewport';
 import { useCameraStore } from '@/stores/camera';
 import { usePieceStore } from '@/stores/piece';
@@ -31,14 +33,15 @@ export default function CanvasView() {
   return (
     <main className={styles.main}>
       <section className={styles.toolPanel}>
-        <button className={styles.button} onClick={handleAddPiece}>
+        <Button size="lg" onClick={handleAddPiece}>
           조각 만들기
-        </button>
+        </Button>
       </section>
       <Viewport onViewportResize={handleViewportResize} />
       <section className={styles.chatPanel}>
         <div>채팅</div>
       </section>
+      <Outlet />
     </main>
   );
 }

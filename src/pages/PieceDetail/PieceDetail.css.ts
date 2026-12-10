@@ -4,18 +4,15 @@ import { PIECE_HEIGHT, PIECE_WIDTH } from '@/constants/piece';
 
 const PREVIEW_SCALE = 1.8;
 
-export const container = style({
-  position: 'fixed',
-  inset: 0,
-  zIndex: 100,
-});
-
-export const dimmed = style({
+export const modal = style({
   width: '100%',
   height: '100%',
+  maxWidth: 'none',
+  maxHeight: 'none',
+  margin: 0,
+
   overflowY: 'auto',
   overscrollBehavior: 'contain',
-  backgroundColor: 'rgba(0, 0, 0, 0.4)',
 });
 
 export const main = style({

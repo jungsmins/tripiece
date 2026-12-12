@@ -109,65 +109,15 @@ export const fieldRow = style({
 });
 
 export const field = style({
-  flex: '1',
-  minWidth: 0,
-
   display: 'flex',
   flexDirection: 'column',
   gap: '6px',
 });
 
-export const label = style({
-  fontSize: '13px',
-  fontWeight: 500,
-  color: '#404040',
+export const rowItem = style({
+  flex: '1',
+  minWidth: 0,
 });
-
-const inputBase = style({
-  width: '100%',
-  padding: '0 12px',
-
-  border: '1px solid #d4d4d4',
-  borderRadius: '8px',
-  backgroundColor: '#ffffff',
-
-  fontSize: '15px',
-  color: '#171717',
-
-  transition: 'border-color 120ms ease-out, box-shadow 120ms ease-out',
-
-  '::placeholder': { color: '#737373' },
-
-  ':hover': { borderColor: '#a3a3a3' },
-
-  ':focus-visible': {
-    outline: 'none',
-    borderColor: '#2563eb',
-    boxShadow: '0 0 0 3px rgba(37, 99, 235, 0.2)',
-  },
-
-  ':disabled': {
-    backgroundColor: '#f5f5f5',
-    color: '#737373',
-    cursor: 'not-allowed',
-  },
-
-  selectors: {
-    '&[aria-invalid="true"]': { borderColor: '#dc2626' },
-  },
-});
-
-export const input = style([inputBase, { height: '44px' }]);
-
-export const textarea = style([
-  inputBase,
-  {
-    minHeight: '120px',
-    padding: '12px',
-    lineHeight: '24px',
-    resize: 'vertical',
-  },
-]);
 
 export const fieldset = style({
   margin: 0,
@@ -176,13 +126,13 @@ export const fieldset = style({
   minInlineSize: 0,
 });
 
-export const legend = style([
-  label,
-  {
-    padding: 0,
-    marginBottom: '6px',
-  },
-]);
+export const legend = style({
+  fontSize: '13px',
+  fontWeight: 500,
+  color: '#404040',
+  padding: 0,
+  marginBottom: '6px',
+});
 
 export const durationControls = style({
   display: 'flex',

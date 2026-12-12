@@ -1,9 +1,14 @@
 import { Minus, Plus } from 'lucide-react';
-import { useNavigate } from 'react-router';
+import { useState } from 'react';
+import { useNavigate, useParams } from 'react-router';
 
 import Button from '@/components/ui/Button';
+import Field from '@/components/ui/Field';
+import Input from '@/components/ui/Input';
 import Modal from '@/components/ui/Modal';
 import PieceCard from '@/components/PieceCard';
+import Textarea from '@/components/ui/Textarea';
+import { usePieceStore } from '@/stores/piece';
 import type { Piece, PieceType } from '@/types/piece';
 
 import * as styles from './PieceDetail.css';
@@ -14,18 +19,15 @@ const TYPE_OPTIONS: { value: PieceType; label: string }[] = [
   { value: 'canvas', label: '그림' },
 ];
 
-const previewPiece: Piece = {
-  id: 'preview',
-  title: '공항 가기',
-  description: '여권 챙기기\n카드 챙기기',
-  durationMinutes: 90,
-  content: { type: 'text', text: '출발 3시간 전 도착' },
-  location: null,
-  position: { x: 0, y: 0 },
-};
-
 export default function PieceDetail() {
+  const id = useParams().pieceId;
+  const piece = usePieceStore(state => state.pieces).find(
+    item => item.id === id,
+  );
+  const [draft, setDraft] = useState<Piece | undefined>(piece);
   const navigate = useNavigate();
+
+  if (!piece || !draft) return null;
 
   function handleBackToCanvas() {
     navigate('..', { replace: true });
@@ -54,7 +56,7 @@ export default function PieceDetail() {
           <div className={styles.preview}>
             <div className={styles.previewCard}>
               <div className={styles.previewScale}>
-                <PieceCard piece={previewPiece} isDragging={false} />
+                <PieceCard piece={draft} isDragging={false} />
               </div>
             </div>
           </div>
@@ -64,17 +66,16 @@ export default function PieceDetail() {
                 <h2 className={styles.sectionTitle}>기본 정보</h2>
               </div>
               <div className={styles.fieldRow}>
-                <div className={styles.field}>
-                  <label htmlFor="piece-title" className={styles.label}>
-                    제목
-                  </label>
-                  <input
-                    id="piece-title"
-                    className={styles.input}
+                <Field label="제목" className={styles.rowItem}>
+                  <Input
+                    value={draft.title}
+                    onChange={e =>
+                      setDraft({ ...draft, title: e.target.value })
+                    }
                     placeholder="제목을 입력하세요."
                   />
-                </div>
-                <div className={styles.field}>
+                </Field>
+                <div className={[styles.field, styles.rowItem].join(' ')}>
                   <fieldset className={styles.fieldset}>
                     <legend className={styles.legend}>진행 시간</legend>
                     <div className={styles.durationControls}>
@@ -99,16 +100,15 @@ export default function PieceDetail() {
                   </fieldset>
                 </div>
               </div>
-              <div className={styles.field}>
-                <label htmlFor="piece-description" className={styles.label}>
-                  설명
-                </label>
-                <textarea
-                  id="piece-description"
-                  className={styles.textarea}
-                  placeholder="할 일, 준비물, 예약 정보등을 적어놓으세요."
+              <Field label="설명">
+                <Textarea
+                  value={draft.description}
+                  onChange={e =>
+                    setDraft({ ...draft, description: e.target.value })
+                  }
+                  placeholder="할 일, 준비물, 예약 정보 등을 적어 놓으세요."
                 />
-              </div>
+              </Field>
             </section>
             <section className={styles.section}>
               <div className={styles.sectionHeader}>
@@ -131,28 +131,24 @@ export default function PieceDetail() {
                   ))}
                 </div>
               </fieldset>
-              <div className={styles.field}>
-                <label htmlFor="piece-content" className={styles.label}>
-                  카드 글
-                </label>
-                <textarea
-                  id="piece-content"
-                  className={styles.textarea}
-                  maxLength={200}
-                  placeholder="캔버스 카드에 그대로 보일 짧은 글을 적어 보세요."
-                />
-              </div>
-              <div className={styles.field}>
-                <label htmlFor="piece-location" className={styles.label}>
-                  위치
-                </label>
-                <input
-                  id="piece-location"
-                  className={styles.input}
-                  placeholder="위치 선택은 준비 중이에요"
-                  disabled
-                />
-              </div>
+              {draft.content.type === 'text' ? (
+                <Field label="카드 글">
+                  <Textarea
+                    value={draft.content.text}
+                    onChange={e =>
+                      setDraft({
+                        ...draft,
+                        content: { type: 'text', text: e.target.value },
+                      })
+                    }
+                    maxLength={200}
+                    placeholder="캔버스 카드에 그대로 보일 짧은 글을 적어 보세요."
+                  />
+                </Field>
+              ) : null}
+              <Field label="위치">
+                <Input placeholder="위치 선택은 준비 중이에요" disabled />
+              </Field>
             </section>
             <div className={styles.footer}>
               <Button type="button" onClick={handleBackToCanvas} size="lg">

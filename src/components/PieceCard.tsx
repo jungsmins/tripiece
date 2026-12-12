@@ -1,4 +1,4 @@
-import { MapPin, Clock } from 'lucide-react';
+import { MapPin, Clock, StickyNote } from 'lucide-react';
 
 import type { Piece, PieceType } from '@/types/piece';
 
@@ -27,7 +27,7 @@ function formatDuration(minutes: number) {
 }
 
 export default function PieceCard({ piece, isDragging }: PieceCardProps) {
-  const { content, title, durationMinutes, location } = piece;
+  const { content, title, durationMinutes, description, location } = piece;
   const { type } = content;
   const draggingClass = isDragging
     ? `${styles.cardDragging} ${styles.cardDraggingVariants[type]}`
@@ -54,7 +54,11 @@ export default function PieceCard({ piece, isDragging }: PieceCardProps) {
         {title || '제목 없음'}
       </h3>
       <div className={`${styles.content} ${styles.contentVariants[type]}`}>
-        <div className={styles.empty}>{TYPE_META[type].empty}</div>
+        {content.type === 'text' && content.text ? (
+          <p className={styles.text}>{content.text}</p>
+        ) : (
+          <div className={styles.empty}>{TYPE_META[type].empty}</div>
+        )}
       </div>
       <div className={styles.footer}>
         <MapPin
@@ -66,6 +70,16 @@ export default function PieceCard({ piece, isDragging }: PieceCardProps) {
         <span className={styles.footerLabel} title={location?.name}>
           {location?.name ? location.name : '장소 미정'}
         </span>
+        {description.trim() ? (
+          <StickyNote
+            className={styles.descriptionIcon}
+            width={12}
+            height={12}
+            strokeWidth={1.75}
+            role="img"
+            aria-label="메모 있음"
+          />
+        ) : null}
       </div>
     </div>
   );

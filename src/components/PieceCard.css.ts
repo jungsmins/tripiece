@@ -171,6 +171,23 @@ export const empty = style({
   color: INK_SUB,
 });
 
+export const text = style({
+  display: '-webkit-box',
+  WebkitBoxOrient: 'vertical',
+  WebkitLineClamp: 3,
+  overflow: 'hidden',
+
+  margin: '8px 10px',
+
+  fontSize: '13px',
+  lineHeight: '20px',
+  whiteSpace: 'pre-wrap',
+  wordBreak: 'keep-all',
+  overflowWrap: 'anywhere',
+
+  color: INK,
+});
+
 export const footer = style({
   display: 'flex',
   alignItems: 'center',
@@ -193,4 +210,9 @@ export const footerLabel = style({
 
   textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
+});
+
+export const descriptionIcon = style({
+  marginLeft: 'auto',
+  flexShrink: 0,
 });
